@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghost Vision</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="output"></canvas>
+
+  <div id="start-screen">
+    <div class="start-inner">
+      <div class="logo">
+        <span class="logo-icon">👁</span>
+        <h1>GHOST VISION</h1>
+        <p>Night Vision · Motion Trails · Edge Detection</p>
+      </div>
+      <button id="start-btn">Initialize Camera</button>
+    </div>
+  </div>
+
+  <div id="fps-counter">-- FPS</div>
+
+  <div id="controls">
+    <div class="controls-header">GHOST VISION <span class="version">v1.0</span></div>
+    <div class="slider-group">
+      <label>Trail Length <span id="trail-val">15</span></label>
+      <input type="range" id="trail-length" min="5" max="30" value="15" />
+    </div>
+    <div class="slider-group">
+      <label>Edge Intensity <span id="edge-val">60</span></label>
+      <input type="range" id="edge-intensity" min="0" max="100" value="60" />
+    </div>
+    <div class="slider-group">
+      <label>Noise Amount <span id="noise-val">40</span></label>
+      <input type="range" id="noise-amount" min="0" max="100" value="40" />
+    </div>
+  </div>
+
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="offscreen"></canvas>
+  <canvas id="sobel-canvas"></canvas>
+
+  <script src="main.js"></script>
+</body>
+</html>
